@@ -1,0 +1,82 @@
+# readme-kit spec · colours from design/tokens.css: --color-accent #3D3F41 (anthracite keys and ink),
+# --color-record #E2452D (the one red, "recording")
+name: FlowGT Recorder
+kicker: Desktop screen recorder · macOS + Windows · local first
+glyph: "●"
+tagline: Record your screen, your face and your voice into one small MP4, about 400 MB per hour, on your own computer.
+tags: [screen + camera + mic, 400 MB per hour, pause and resume, crash safe, Chrome extension]
+colors:
+  primary: "#3D3F41"
+  accent: "#E2452D"
+
+architecture:
+  title: One window you click, one engine that records, one file you keep
+  columns:
+    - title: What you touch
+      arrow: commands
+      items:
+        - {name: Main panel, note: "Svelte 5 window drawn like a tape recorder"}
+        - {name: Floating bar, note: "Time, size and stop while you record"}
+        - {name: Tray + shortcuts, note: "Start, pause, stop without the window"}
+    - title: Rust app
+      arrow: starts
+      items:
+        - {name: recorder.rs, note: "Runs the recording: segments, pause, stop, progress", highlight: true}
+        - {name: recorder-core, note: "Pure logic: size budget, ffmpeg command, recovery"}
+        - {name: permissions + disk, note: "Asks the OS, checks free space"}
+    - title: Capture engine
+      arrow: writes
+      items:
+        - {name: "macOS: sck-record", note: "Swift helper on ScreenCaptureKit + VideoToolbox"}
+        - {name: "Windows: ffmpeg", note: "ddagrab screen, dshow camera and mic, QSV / NVENC"}
+        - {name: "ffmpeg / ffprobe", note: "Join segments, mix audio, check the file"}
+    - title: Your disk
+      items:
+        - {name: "2026-12-05 1100 Weekly sync.mp4", note: "One HEVC file, readable name", highlight: true}
+        - {name: Google Drive, note: "Optional, after Google sign-in"}
+  caption: Nothing leaves your computer unless you sign in to Google and choose Drive.
+
+flow:
+  title: One recording, start to finish
+  steps:
+    - {title: Pick, text: "Screen 1, 2 or one app. Camera, mic, computer audio on or off."}
+    - {title: Count down, text: "3-2-1. Devices open during the count, so the file starts on time."}
+    - {title: Record, text: "Small fragments on disk. A crash loses only the last fragment."}
+    - {title: Pause, text: "Closes one segment. Resume opens the next."}
+    - {title: Stop, text: "Segments are joined without re-encoding."}
+    - {title: Keep, text: "One MP4 in Movies/FlowGT Recorder, about 400 MB per hour."}
+
+stats:
+  title: Measured, not promised
+  tiles:
+    - {value: "149", label: "core tests in Rust, all passing"}
+    - {value: "160", label: "interface tests in Vitest, all passing"}
+    - {value: "387", label: "MB per hour, 30-minute real recording"}
+    - {value: "250", label: "ms from Stop to a saved file (was 795)"}
+  bars_title: "Size of real recordings, MB per hour (the budget is 400)"
+  bars:
+    - {label: "Budget", value: 400, highlight: true}
+    - {label: "Windows, 30 min, screen + camera + mic, HEVC", value: 387}
+    - {label: "Windows, 30 min, same, H.264", value: 382}
+    - {label: "Windows, 2.7 min with one pause", value: 388}
+    - {label: "Mac, 33 s, mostly still desktop", value: 292}
+  unit: ""
+  source: "Tests run here 2026-12-05. MB per hour: docs/BENCH.md. Stop time: docs/reports/12 (Windows)."
+
+terminal:
+  title: Tests and the 5-second self test on an Apple M1 Pro (2026-12-05)
+  lines:
+    - "$ cargo test --manifest-path src-tauri/Cargo.toml -p recorder-core"
+    - "test budget::tests::four_hundred_mb_one_track_is_the_product_promise ... ok"
+    - "test result: ok. 149 passed; 0 failed; 1 ignored; finished in 2.31s"
+    - "$ npm test"
+    - "      Tests  160 passed (160)"
+    - "$ ./target/debug/flowgt-recorder --selftest 5"
+    - "selftest: encoder hevc_videotoolbox, output …/selftest.mp4"
+    - '    "bytes": 683780,'
+    - '    "durationMs": 5988,'
+    - '    "videoCodec": "hevc",'
+    - '    "bitrateKbps": 913.53'
+    - '    …'
+    - '    "expectedMbPerHour": 400.05'
+    - '  "overBudgetRatio": 0.02772545090180345,'
