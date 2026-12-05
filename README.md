@@ -57,7 +57,7 @@ Most recorders either make huge files or send everything to a cloud. This one as
 **See the interface in two minutes** (no Rust, no permissions; a fake recorder answers):
 
 ```bash
-git clone https://github.com/GabrielPower1969/flowgt-recorder.git
+git clone https://github.com/OneMoreGab/flowgt-recorder.git
 cd flowgt-recorder
 npm install
 npm run dev            # open http://localhost:1420

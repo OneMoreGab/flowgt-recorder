@@ -85,7 +85,7 @@ bash scripts/bench.sh --app --seconds 60      # the same while the app records f
    `feat` `fix` `docs` `test` `chore` `refactor` `design`; scopes: `core` `app` `ui` `docs` `scripts`
    `helper` `design`.
 10. **Never push to `main`, force-push, or create another remote without Gabriel's explicit OK** (D31). The
-    remote is `github.com/GabrielPower1969/flowgt-recorder` (public). Agents may push their own
+    remote is `github.com/OneMoreGab/flowgt-recorder` (public). Agents may push their own
     `win/…`, `mac/…`, `shared/…` branches and open draft pull requests; merging is a human decision.
 11. **Every "verified" or "tested" claim in a document is backed by command output** quoted or linked
     (a report under `docs/reports/`, a CI run, a pasted terminal block). Otherwise write "expected" or

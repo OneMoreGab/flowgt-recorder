@@ -270,7 +270,7 @@ for the first frame" for ever, which is wrong and should hide the panel instead.
 ## D31 · One public repository for every FlowGT Recorder (2026-11-11)
 
 **Decision (Gabriel, 2026-11-11):** the desktop app and the Chrome extension live in one repository,
-`github.com/GabrielPower1969/flowgt-recorder`, which is public and MIT. The desktop app stays at the root;
+`github.com/OneMoreGab/flowgt-recorder`, which is public and MIT. The desktop app stays at the root;
 the extension moved to `chrome-extension/` with its own `package.json`, tests and docs. Both histories are
 kept (merge commit, no rewrite). Future mobile code goes in `mobile/` (see `docs/PLATFORM-ARCHITECTURE.md`).
 

@@ -1,7 +1,7 @@
 # Collaboration: two people, two platforms
 
 Written 2026-11-10. Status: **in force since 2026-11-11** (D31): the repository is
-`github.com/GabrielPower1969/flowgt-recorder`, public, MIT.
+`github.com/OneMoreGab/flowgt-recorder`, public, MIT.
 
 Two developers work at the same time: the **Mac owner** (Gabriel, with Claude) and the **Windows owner**
 (new developer). This file says who owns which files, how changes meet, and what the Windows owner does first.

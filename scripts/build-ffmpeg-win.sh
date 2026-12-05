@@ -178,7 +178,7 @@ cp "$SRC/COPYING.LGPLv2.1" "$DEST/ffmpeg-COPYING.LGPLv2.1.txt"
   echo "Source: https://ffmpeg.org/releases/ffmpeg-$VERSION.tar.xz"
   echo "SHA-256: $SHA256"
   echo "Built unmodified by scripts/build-ffmpeg-win.sh in the FlowGT Recorder repository"
-  echo "(https://github.com/GabrielPower1969/flowgt-recorder) with $("${CROSS}gcc" --version | head -1) and:"
+  echo "(https://github.com/OneMoreGab/flowgt-recorder) with $("${CROSS}gcc" --version | head -1) and:"
   echo "  ./configure $CONFIG"
   echo
   echo "Linked into both programs: the Intel Video Processing Library dispatcher (libvpl) $VPL_VERSION,"

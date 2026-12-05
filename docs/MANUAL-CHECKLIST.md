@@ -186,7 +186,7 @@ WebView2 → 取 Windows 版 LGPL ffmpeg → `npm run tauri dev` → 设置 → 
 **要决定的三件事。**
 
 1. **私有还是公开？** 公开意味着 MIT 代码任何人可用，`docs/LICENSES.md` 的 ffmpeg 声明必须到位。
-2. **放哪个账号？** 组织 `flowgt`（仓库名 `flowgt/screen-recorder`）还是个人 `GabrielPower1969`？
+2. **放哪个账号？** 组织 `flowgt`（仓库名 `flowgt/screen-recorder`）还是个人 `OneMoreGab`？
 3. **叫什么？** `screen-recorder` 还是 `flowgt-recorder`——注意 `flowgt-recorder` 已经是旧的 Chrome native host 项目名，
    两个仓库同名会混。
 

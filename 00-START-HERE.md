@@ -6,7 +6,7 @@
 > **2026-11-12 Mac 上架版**：新增 `scripts/build-mas.sh`，打出符合 Mac App Store 要求的包（全部进沙箱、独立 LGPL ffmpeg、不用私有接口）。本机测试签名下真录通过；上传还差 Apple 证书。分支 `mac/app-store-sandbox`（草稿 PR），结果和留给 Gabriel 的事见 `docs/reports/06-Mac-上架版重构-2026-11-12.md`，英文说明见 `docs/MAC-APP-STORE.md`。
 > **2026-11-11 Mac 验收（Faceplate ＋ 新图标）**：PR #15、#16 在 Mac 上合并、打包、真录通过；修了标题栏按钮压面板、窗口不能拖、屏幕名三处（分支 `mac/faceplate-fixes`，草稿 PR）。没修的和要人工看的见 `docs/reports/03-Mac验收-Faceplate-2026-11-11.md`。
 > **Windows 状态（2026-11-11）**：第一次在真机上跑通。四项自动检查全绿（需合上 3 个修复）；屏幕＋摄像头＋麦克风能录成 HEVC 1080p 的 MP4，每小时约 388 MB，两次 30 分钟长录完整；修了 8 个问题。没有人看过或听过录像，音画同步没有用真实信号测，电脑声音录不了，CI 因 GitHub 账单问题没有运行。16 个草稿 PR 待审（#15 是按新设计重做的界面「Faceplate」，#16 是新的应用图标）。详见 `docs/reports/02-Windows通宵开发-2026-11-11.md`。
-> **2026-11-11 合并（D31）**：桌面版和 Chrome 插件合进同一个公开仓库 `github.com/GabrielPower1969/flowgt-recorder`，插件在 `chrome-extension/`。Windows 负责人今晚在 winserver 上按 `AGENTS.md` 开工。
+> **2026-11-11 合并（D31）**：桌面版和 Chrome 插件合进同一个公开仓库 `github.com/OneMoreGab/flowgt-recorder`，插件在 `chrome-extension/`。Windows 负责人今晚在 winserver 上按 `AGENTS.md` 开工。
 > **2026-11-10 提案（已提交）**：双人分工 `docs/COLLABORATION.md`；全平台目标架构 `docs/PLATFORM-ARCHITECTURE.md`（不换 Qt，留在 Tauri，每个平台一个采集引擎）；agent 入口 `AGENTS.md` ＋ 任务卡 `docs/tasks/`。许可证：陈广宇 2026-11-10 定为 MIT，不收费，`LICENSE` 不变。
 > **2026-11-04 22:15 现状**：MacBook 版真实全流程跑通（抓屏 + 麦克风 + 系统声音 → 暂停 → 继续 → 停止 → 一个 MP4），界面已按 Google Meet 共享屏幕重做（D18）。
 > **下一步**：① Gabriel 给桌面版授权，验证摄像头画中画；② Gabriel 建 Google OAuth 客户端（`docs/MANUAL-CHECKLIST.md` 顶部），才能测登录；③ Chrome 插件已于 2026-11-11 合入 `chrome-extension/`（D31）。Windows 零实测。
